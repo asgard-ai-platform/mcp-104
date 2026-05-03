@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "mcp-104": {
+      "command": "python3",
+      "args": ["mcp_server.py"],
+      "cwd": ".",
+      "env": {
+        "API_104_CLIENT_ID": "${API_104_CLIENT_ID}",
+        "API_104_CLIENT_SECRET": "${API_104_CLIENT_SECRET}"
+      }
+    }
+  }
+}

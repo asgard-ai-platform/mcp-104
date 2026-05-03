@@ -1,0 +1,548 @@
+{
+  "_meta": {
+    "project": "mcp-104",
+    "description": "104人力銀行 MCP Server — 涵蓋職務管理、職缺搜尋、履歷查詢、薪資情報",
+    "crawled_at": "2026-05-04",
+    "swagger_ui": "https://developers.104.com.tw/swagger-ui/",
+    "definitions": [
+      { "id": "0",  "name": "認證授權",                  "url": "/openapi/0",  "paths": 1,  "phase": 1, "status": "planned" },
+      { "id": "3",  "name": "Job API v1.1",              "url": "/openapi/3",  "paths": 4,  "phase": 1, "status": "planned" },
+      { "id": "5",  "name": "人力銀行 Open API",          "url": "/openapi/5",  "paths": 1,  "phase": 1, "status": "planned" },
+      { "id": "9",  "name": "Ehrweb Resume API",         "url": "/openapi/9",  "paths": 5,  "phase": 1, "status": "planned" },
+      { "id": "6",  "name": "104fp-salary-backend-aws", "url": "/openapi/6",  "paths": 1,  "phase": 2, "status": "backlog" },
+      { "id": "8",  "name": "升學就業地圖 API",            "url": "/openapi/8",  "paths": 1,  "phase": 2, "status": "backlog" },
+      { "id": "4",  "name": "HRM APIs",                  "url": "/openapi/4",  "paths": 2,  "phase": 3, "status": "backlog" },
+      { "id": "7",  "name": "104 HR Max APIM",           "url": "/openapi/7",  "paths": 40, "phase": 3, "status": "backlog" },
+      { "id": "11", "name": "104 eHRMS APIM",            "url": "/openapi/11", "paths": 6,  "phase": 3, "status": "hold"    },
+      { "id": "10", "name": "Internal APIM Test",        "url": "/openapi/10", "paths": 1,  "phase": 0, "status": "skip"    }
+    ],
+    "total_tools_phase1": 15,
+    "total_tools_all": 62
+  },
+  "tools": [
+    {
+      "id": 1,
+      "name": "get_access_token",
+      "definition": "0",
+      "definition_name": "認證授權",
+      "method": "POST",
+      "path": "/oauth2/token",
+      "summary": "OAuth2 access token 換發",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "none",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "body": {
+          "grant_type": "client_credentials",
+          "client_id": "string",
+          "client_secret": "string"
+        }
+      },
+      "returns": "{ access_token, token_type, expires_in }"
+    },
+    {
+      "id": 2,
+      "name": "list_departments",
+      "definition": "3",
+      "definition_name": "Job API v1.1",
+      "method": "GET",
+      "path": "/departments",
+      "summary": "取得部門列表",
+      "base_url": "https://apis.104api.com.tw/job/1.1",
+      "auth": "Bearer",
+      "phase": 1,
+      "status": "planned",
+      "params": {},
+      "returns": "部門清單"
+    },
+    {
+      "id": 3,
+      "name": "list_jobs",
+      "definition": "3",
+      "definition_name": "Job API v1.1",
+      "method": "GET",
+      "path": "/job",
+      "summary": "查詢職務列表",
+      "base_url": "https://apis.104api.com.tw/job/1.1",
+      "auth": "Bearer",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "limit": "integer (optional)",
+        "offset": "integer (optional)",
+        "switch": "string (optional)",
+        "noUpdateFor7Days": "boolean (optional)"
+      },
+      "returns": "職務列表 + 分頁資訊"
+    },
+    {
+      "id": 4,
+      "name": "create_job",
+      "definition": "3",
+      "definition_name": "Job API v1.1",
+      "method": "POST",
+      "path": "/job",
+      "summary": "新增職務",
+      "base_url": "https://apis.104api.com.tw/job/1.1",
+      "auth": "Bearer",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "body": "Job object (jobName, jobCategory, area, edu, exp, salary...)"
+      },
+      "returns": "{ jobNo, message }"
+    },
+    {
+      "id": 5,
+      "name": "get_job",
+      "definition": "3",
+      "definition_name": "Job API v1.1",
+      "method": "GET",
+      "path": "/job/{jobNo}",
+      "summary": "查詢單筆職務",
+      "base_url": "https://apis.104api.com.tw/job/1.1",
+      "auth": "Bearer",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "jobNo": "string (required, path)"
+      },
+      "returns": "職務完整內容"
+    },
+    {
+      "id": 6,
+      "name": "update_job",
+      "definition": "3",
+      "definition_name": "Job API v1.1",
+      "method": "PUT",
+      "path": "/job/{jobNo}",
+      "summary": "更新職務",
+      "base_url": "https://apis.104api.com.tw/job/1.1",
+      "auth": "Bearer",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "jobNo": "string (required, path)",
+        "body": "Job object (完整更新)"
+      },
+      "returns": "{ message }"
+    },
+    {
+      "id": 7,
+      "name": "delete_job",
+      "definition": "3",
+      "definition_name": "Job API v1.1",
+      "method": "DELETE",
+      "path": "/job/{jobNo}",
+      "summary": "刪除職務",
+      "base_url": "https://apis.104api.com.tw/job/1.1",
+      "auth": "Bearer",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "jobNo": "string (required, path)"
+      },
+      "returns": "{ message }"
+    },
+    {
+      "id": 8,
+      "name": "toggle_job_status",
+      "definition": "3",
+      "definition_name": "Job API v1.1",
+      "method": "PATCH",
+      "path": "/job/{jobNo}",
+      "summary": "開啟或關閉職務",
+      "base_url": "https://apis.104api.com.tw/job/1.1",
+      "auth": "Bearer",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "jobNo": "string (required, path)",
+        "body": "{ switch: 'on'|'off' }"
+      },
+      "returns": "{ message }"
+    },
+    {
+      "id": 9,
+      "name": "refresh_job_dates",
+      "definition": "3",
+      "definition_name": "Job API v1.1",
+      "method": "POST",
+      "path": "/job/sort-update",
+      "summary": "更新職務日期（刷新排序）",
+      "base_url": "https://apis.104api.com.tw/job/1.1",
+      "auth": "Bearer",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "body": "{ jobNos: string[] }"
+      },
+      "returns": "{ message }"
+    },
+    {
+      "id": 10,
+      "name": "search_jobs",
+      "definition": "5",
+      "definition_name": "人力銀行 Open API",
+      "method": "GET",
+      "path": "/jobs",
+      "summary": "搜尋公開職缺列表（最多 3000 筆）",
+      "base_url": "https://apis.104api.com.tw/jobs/v1",
+      "auth": "Bearer",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "keyword": "string (optional)",
+        "area": "string (optional, 地區代碼)",
+        "jobcat": "string (optional, 職類代碼)",
+        "indcat": "string (optional, 產業代碼)",
+        "edu": "string (optional, 學歷)",
+        "jobexp": "string (optional, 年資)",
+        "wf": "string (optional, 工作性質)",
+        "wktm": "string (optional, 工時)",
+        "ro": "string (optional, 遠端工作)",
+        "lat": "number (optional)",
+        "lon": "number (optional)",
+        "dist": "number (optional, km)",
+        "page": "integer (optional, default 1)",
+        "pageSize": "integer (optional, default 20, max ?)"
+      },
+      "returns": "{ data: Job[], _meta: { total, page, pageSize } }"
+    },
+    {
+      "id": 11,
+      "name": "list_resume_ids",
+      "definition": "9",
+      "definition_name": "Ehrweb Resume API",
+      "method": "GET",
+      "path": "/resumes/queryList",
+      "summary": "取得履歷數量與 ID 清單",
+      "base_url": "https://apis.104api.com.tw/ehrweb_resume/1.0",
+      "auth": "Bearer + 104-Additional-Info header",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "104-Additional-Info": "string (required, header)",
+        "date": "string (optional, YYYY-MM-DD)",
+        "startTime": "string (optional, HH:mm:ss)",
+        "endTime": "string (optional, HH:mm:ss)",
+        "flag": "string (optional)",
+        "jobNo": "string (optional)"
+      },
+      "returns": "{ count, idList: string[] }"
+    },
+    {
+      "id": 12,
+      "name": "get_resume",
+      "definition": "9",
+      "definition_name": "Ehrweb Resume API",
+      "method": "GET",
+      "path": "/resumes/query",
+      "summary": "取得單筆履歷內容",
+      "base_url": "https://apis.104api.com.tw/ehrweb_resume/1.0",
+      "auth": "Bearer + 104-Additional-Info header",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "104-Additional-Info": "string (required, header)",
+        "idno": "string (required)",
+        "date": "string (optional)",
+        "startTime": "string (optional)",
+        "endTime": "string (optional)",
+        "flag": "string (optional)",
+        "jobNo": "string (optional)"
+      },
+      "returns": "履歷完整內容 JSON"
+    },
+    {
+      "id": 13,
+      "name": "get_resumes_batch",
+      "definition": "9",
+      "definition_name": "Ehrweb Resume API",
+      "method": "GET",
+      "path": "/resumes/queryBatch",
+      "summary": "取得多筆履歷內容",
+      "base_url": "https://apis.104api.com.tw/ehrweb_resume/1.0",
+      "auth": "Bearer + 104-Additional-Info header",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "104-Additional-Info": "string (required, header)",
+        "idnos": "string (required, 逗號分隔)",
+        "date": "string (optional)",
+        "startTime": "string (optional)",
+        "endTime": "string (optional)",
+        "flag": "string (optional)",
+        "jobNo": "string (optional)"
+      },
+      "returns": "履歷列表 JSON"
+    },
+    {
+      "id": 14,
+      "name": "get_resume_headshot",
+      "definition": "9",
+      "definition_name": "Ehrweb Resume API",
+      "method": "GET",
+      "path": "/files/headshot",
+      "summary": "取得履歷大頭照",
+      "base_url": "https://apis.104api.com.tw/ehrweb_resume/1.0",
+      "auth": "Bearer + 104-Additional-Info header",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "104-Additional-Info": "string (required, header)",
+        "fileId": "string (required)"
+      },
+      "returns": "image binary / base64"
+    },
+    {
+      "id": 15,
+      "name": "download_resume_attachment",
+      "definition": "9",
+      "definition_name": "Ehrweb Resume API",
+      "method": "GET",
+      "path": "/files/attachment",
+      "summary": "下載履歷附件",
+      "base_url": "https://apis.104api.com.tw/ehrweb_resume/1.0",
+      "auth": "Bearer + 104-Additional-Info header",
+      "phase": 1,
+      "status": "planned",
+      "params": {
+        "104-Additional-Info": "string (required, header)",
+        "type": "string (required, 附件類型)",
+        "fileId": "string (required)"
+      },
+      "returns": "file binary"
+    },
+    {
+      "id": 16,
+      "name": "get_college_salary",
+      "definition": "6",
+      "definition_name": "104fp-salary-backend-aws",
+      "method": "GET",
+      "path": "/api/collego/salary/{jobCat}",
+      "summary": "取得大學科系薪資情報",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 2,
+      "status": "backlog",
+      "params": {
+        "jobCat": "string (required, path, 職類代碼)",
+        "type": "string (optional, 統計類型)"
+      },
+      "returns": "薪資統計資料"
+    },
+    {
+      "id": 17,
+      "name": "get_major_job_distribution",
+      "definition": "8",
+      "definition_name": "升學就業地圖 API",
+      "method": "GET",
+      "path": "/major/jobListV2",
+      "summary": "校系頁職務分佈",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 2,
+      "status": "backlog",
+      "params": {
+        "schoolId": "string (required)",
+        "majorId": "string (required)",
+        "exp": "string (optional, 年資)"
+      },
+      "returns": "職務分佈資料"
+    },
+    {
+      "id": 18,
+      "name": "transfer_attendance_card",
+      "definition": "4",
+      "definition_name": "HRM APIs",
+      "method": "POST",
+      "path": "/hrmapi/external/transferCard",
+      "summary": "卡鐘資料傳輸（需購買104表單打卡模組）",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": {
+        "authorization": "string (header)",
+        "body": "打卡資料 object"
+      },
+      "returns": "{ message }"
+    },
+    {
+      "id": 19,
+      "name": "transfer_third_party_card",
+      "definition": "4",
+      "definition_name": "HRM APIs",
+      "method": "POST",
+      "path": "/hrmapi/external/transferTpCard",
+      "summary": "第三方卡鐘資料傳輸",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": {
+        "authorization": "string (header)",
+        "body": "第三方打卡資料 object"
+      },
+      "returns": "{ message }"
+    },
+    {
+      "id": 20,
+      "name": "get_salary_trends",
+      "definition": "7",
+      "definition_name": "104 HR Max APIM",
+      "method": "POST",
+      "path": "/api/salary/getSalaryTrends",
+      "summary": "取得市場薪資行情",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": {
+        "body": "{ jobCat, area, ... }"
+      },
+      "returns": "薪資趨勢資料"
+    },
+    {
+      "id": 21,
+      "name": "vip_login",
+      "definition": "7",
+      "definition_name": "104 HR Max APIM",
+      "method": "POST",
+      "path": "/api/vip/login",
+      "summary": "VIP 帳號登入",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": { "body": "{ account, password }" },
+      "returns": "{ token, ... }"
+    },
+    {
+      "id": 22,
+      "name": "get_vip_jobs",
+      "definition": "7",
+      "definition_name": "104 HR Max APIM",
+      "method": "POST",
+      "path": "/api/vip/jobs",
+      "summary": "取得有應徵履歷的職缺列表",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": { "body": "{ custNo, ... }" },
+      "returns": "職缺列表"
+    },
+    {
+      "id": 23,
+      "name": "list_vip_resumes",
+      "definition": "7",
+      "definition_name": "104 HR Max APIM",
+      "method": "POST",
+      "path": "/api/vip/resumeList",
+      "summary": "列出 VIP 履歷",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": { "body": "{ jobNo, ... }" },
+      "returns": "履歷列表"
+    },
+    {
+      "id": 24,
+      "name": "get_snapshot_resume",
+      "definition": "7",
+      "definition_name": "104 HR Max APIM",
+      "method": "POST",
+      "path": "/api/vip/getSnapshotResume",
+      "summary": "取得履歷快照",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": { "body": "{ resumeId }" },
+      "returns": "履歷快照 JSON"
+    },
+    {
+      "id": 25,
+      "name": "get_vip_headshot",
+      "definition": "7",
+      "definition_name": "104 HR Max APIM",
+      "method": "POST",
+      "path": "/api/vip/getPhoto",
+      "summary": "取得 VIP 履歷大頭照",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": { "body": "{ fileId }" },
+      "returns": "image binary"
+    },
+    {
+      "id": 26,
+      "name": "list_mdm_products",
+      "definition": "7",
+      "definition_name": "104 HR Max APIM",
+      "method": "GET",
+      "path": "/api/mdm",
+      "summary": "取得 104 產品服務列表",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": {},
+      "returns": "產品服務列表"
+    },
+    {
+      "id": 27,
+      "name": "get_activated_services",
+      "definition": "7",
+      "definition_name": "104 HR Max APIM",
+      "method": "GET",
+      "path": "/api/mdm/{mdmCustomerId}/service/activated",
+      "summary": "取得已啟用的所有服務代碼",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": { "mdmCustomerId": "string (path)" },
+      "returns": "服務代碼清單"
+    },
+    {
+      "id": 28,
+      "name": "sync_service",
+      "definition": "7",
+      "definition_name": "104 HR Max APIM",
+      "method": "POST",
+      "path": "/api/mdm/{mdmCustomerId}/syncData/{serviceCode}",
+      "summary": "同步特定服務資料",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": {
+        "mdmCustomerId": "string (path)",
+        "serviceCode": "string (path)",
+        "body": "同步設定"
+      },
+      "returns": "{ syncUuid }"
+    },
+    {
+      "id": 29,
+      "name": "get_customer_nos",
+      "definition": "7",
+      "definition_name": "104 HR Max APIM",
+      "method": "POST",
+      "path": "/api/global/custNos",
+      "summary": "取得 Max 系統公司統一編號",
+      "base_url": "https://apis.104api.com.tw",
+      "auth": "Bearer",
+      "phase": 3,
+      "status": "backlog",
+      "params": { "body": "{ custNos: string[] }" },
+      "returns": "公司資訊清單"
+    }
+  ]
+}

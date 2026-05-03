@@ -1,0 +1,44 @@
+# 環境變數（永遠不提交）
+.env
+*.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# 虛擬環境
+.venv/
+venv/
+env/
+
+# 測試 / 覆蓋率
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Mock 測試（開發用，不進 repo）
+_tests/
+
+# 原始 API 文件（本地開發用）
+reference/
+_spec/raw/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
