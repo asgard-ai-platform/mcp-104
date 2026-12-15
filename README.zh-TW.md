@@ -1,7 +1,7 @@
 # MCP 104
 
-[![PyPI version](https://img.shields.io/pypi/v/mcp-104)](https://pypi.org/project/mcp-104/)
-[![Python versions](https://img.shields.io/pypi/pyversions/mcp-104)](https://pypi.org/project/mcp-104/)
+[![PyPI version](https://img.shields.io/pypi/v/mcp-104-openapi)](https://pypi.org/project/mcp-104-openapi/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mcp-104-openapi)](https://pypi.org/project/mcp-104-openapi/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-104)](https://github.com/asgard-ai-platform/mcp-104/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-104)](https://github.com/asgard-ai-platform/mcp-104/issues)
@@ -26,13 +26,13 @@
 ### 安裝
 
 ```bash
-pip install mcp-104
+pip install mcp-104-openapi
 ```
 
 或使用 uvx（免安裝）：
 
 ```bash
-uvx mcp-104
+uvx mcp-104-openapi
 ```
 
 設定 API 憑證：
@@ -47,7 +47,7 @@ export API_104_CLIENT_SECRET=your_client_secret
 透過 Claude CLI 加入伺服器：
 
 ```bash
-claude mcp add --transport stdio mcp-104 -e API_104_CLIENT_ID=your_client_id -e API_104_CLIENT_SECRET=your_client_secret -- uvx mcp-104
+claude mcp add --transport stdio mcp-104 -e API_104_CLIENT_ID=your_client_id -e API_104_CLIENT_SECRET=your_client_secret -- uvx mcp-104-openapi
 ```
 
 ### 搭配 Claude Desktop 使用
@@ -59,7 +59,7 @@ claude mcp add --transport stdio mcp-104 -e API_104_CLIENT_ID=your_client_id -e 
   "mcpServers": {
     "mcp-104": {
       "command": "uvx",
-      "args": ["mcp-104"],
+      "args": ["mcp-104-openapi"],
       "env": {
         "API_104_CLIENT_ID": "your_client_id",
         "API_104_CLIENT_SECRET": "your_client_secret"
