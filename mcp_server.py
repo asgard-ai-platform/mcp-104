@@ -4,7 +4,7 @@ mcp-104 stdio 入口點
 啟動方式：
   python mcp_server.py
   或
-  mcp-104   （透過 pyproject.toml 安裝後）
+  mcp-104-openapi   （透過 pyproject.toml 安裝後）
 """
 import sys
 import os

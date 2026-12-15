@@ -1,7 +1,7 @@
 # MCP 104
 
-[![PyPI version](https://img.shields.io/pypi/v/mcp-104)](https://pypi.org/project/mcp-104/)
-[![Python versions](https://img.shields.io/pypi/pyversions/mcp-104)](https://pypi.org/project/mcp-104/)
+[![PyPI version](https://img.shields.io/pypi/v/mcp-104-openapi)](https://pypi.org/project/mcp-104-openapi/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mcp-104-openapi)](https://pypi.org/project/mcp-104-openapi/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-104)](https://github.com/asgard-ai-platform/mcp-104/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-104)](https://github.com/asgard-ai-platform/mcp-104/issues)
@@ -26,13 +26,13 @@ Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-sou
 ### Install
 
 ```bash
-pip install mcp-104
+pip install mcp-104-openapi
 ```
 
 Or use uvx (no install needed):
 
 ```bash
-uvx mcp-104
+uvx mcp-104-openapi
 ```
 
 Set your API credentials:
@@ -47,7 +47,7 @@ export API_104_CLIENT_SECRET=your_client_secret
 Add the server via the Claude CLI:
 
 ```bash
-claude mcp add --transport stdio mcp-104 -e API_104_CLIENT_ID=your_client_id -e API_104_CLIENT_SECRET=your_client_secret -- uvx mcp-104
+claude mcp add --transport stdio mcp-104 -e API_104_CLIENT_ID=your_client_id -e API_104_CLIENT_SECRET=your_client_secret -- uvx mcp-104-openapi
 ```
 
 ### Use with Claude Desktop
@@ -59,7 +59,7 @@ Add to your `claude_desktop_config.json`:
   "mcpServers": {
     "mcp-104": {
       "command": "uvx",
-      "args": ["mcp-104"],
+      "args": ["mcp-104-openapi"],
       "env": {
         "API_104_CLIENT_ID": "your_client_id",
         "API_104_CLIENT_SECRET": "your_client_secret"
